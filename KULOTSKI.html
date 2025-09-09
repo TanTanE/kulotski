@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Minion Invite</title>
+  <style>
+    body{
+      background:#ffffff; /* 👈 whole background white */
+      font-family:"Comic Sans MS", sans-serif;
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      justify-content:center;
+      height:100vh;
+      margin:0;
+      overflow-x:hidden;
+      text-align:center;
+    }
+
+    h1{ color:#333; font-size:1.4rem; margin:1rem; z-index:3; }
+    .buttons{ display:flex; gap:1rem; z-index:3; }
+
+    button{
+      padding:1rem 1.6rem;
+      font-size:1rem;
+      border:none;
+      border-radius:12px;
+      cursor:pointer;
+      transition:all .25s ease;
+      z-index:3;
+    }
+
+    #yesBtn{ background:#4caf50; color:#fff; }
+    #noBtn{ background:#f44336; color:#fff; }
+
+    #message{ 
+      margin-top:1rem; 
+      min-height:1.6rem; 
+      z-index:3; 
+      font-weight:700; 
+      color:#333; 
+    }
+
+    #no-gifs{
+      margin-top:1rem;
+      display:flex;
+      flex-wrap:wrap;
+      justify-content:center;
+      gap:10px;
+      max-width:90%;
+    }
+
+    #no-gifs img{
+      width:120px;
+      border-radius:8px;
+    }
+
+    /* static big gifs at bottom */
+    #bottom-gifs {
+      position:fixed;
+      bottom:0;
+      left:0;
+      width:100%;
+      display:flex;
+      justify-content:space-around;
+      align-items:flex-end;
+      background:#ffffff; /* 👈 bottom part also white */
+      padding:10px 0;
+      z-index:0;
+    }
+
+    #bottom-gifs img {
+      flex:1;            
+      max-height:35vh;   /* each can fill up to 35% of screen height */
+      object-fit:contain;
+    }
+
+    /* falling minions */
+    .minion{
+      position:fixed;
+      top:-180px;
+      width:140px;   /* 👈 larger size for falling minions */
+      height:auto;
+      pointer-events:none;
+      z-index:1;
+      animation-name:fall;
+      animation-timing-function:linear;
+      animation-iteration-count:1;
+    }
+
+    @keyframes fall {
+      0% { transform: translateY(-200px) rotate(0deg); }
+      100% { transform: translateY(120vh) rotate(360deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1>Bello! can we go watch very scary spooky shiver me timbers movie tomorrow? radbad tom si hehe</h1>
+
+  <div class="buttons">
+    <button id="yesBtn">Yes</button>
+    <button id="noBtn">No</button>
+  </div>
+
+  <div id="message"></div>
+  <div id="no-gifs"></div> <!-- 👈 where NO reaction gif appears -->
+
+  <div id="minion-container"></div> <!-- falling minions for YES -->
+
+  <!-- 👇 always visible BIG gifs at bottom -->
+  <div id="bottom-gifs">
+    <img src="minion2.gif" alt="minion2">
+    <img src="minion3.gif" alt="minion3">
+    <img src="minion4.gif" alt="minion4">
+  </div>
+
+  <script>
+    const yesBtn = document.getElementById('yesBtn');
+    const noBtn  = document.getElementById('noBtn');
+    const message = document.getElementById('message');
+    const noGifsContainer = document.getElementById('no-gifs');
+    const minionContainer = document.getElementById('minion-container');
+
+    let noClicks = 0;
+    const messages = [
+      "Are you sure?",
+      "Come on, it will be fun!",
+      "Radbaddddd hehe",
+      "Pleaseeee Bello!",
+      "You can't say no forever 😈"
+    ];
+
+    noBtn.addEventListener('click', () => {
+      noClicks++;
+      const newSize = 1 + noClicks * 0.5;
+      yesBtn.style.transform = `scale(${newSize})`;
+
+      const msg = messages[(noClicks - 1) % messages.length];
+      message.textContent = msg;
+
+      // show minion5.gif under the message every time NO is clicked
+      const gif = document.createElement("img");
+      gif.src = "minion5.gif";
+      gif.alt = "minion reaction";
+      noGifsContainer.appendChild(gif);
+    });
+
+    yesBtn.addEventListener('click', () => {
+      message.textContent = "Yay! Bello! See you at the spooky movie 🍿👻";
+
+      // spawn falling minion1.gif AND minion6.gif
+      for (let i = 0; i < 25; i++) {
+        setTimeout(() => spawnMinion("minion1.gif"), i * 150);
+        setTimeout(() => spawnMinion("minion6.gif"), i * 150);
+      }
+    });
+
+    function spawnMinion(src){
+      const img = document.createElement('img');
+      img.className = 'minion';
+      img.src = src;
+      img.style.left = Math.random() * (window.innerWidth - 150) + 'px';
+      img.style.animationDuration = (3 + Math.random() * 4) + 's';
+      minionContainer.appendChild(img);
+      setTimeout(()=> img.remove(), 9000);
+    }
+  </script>
+</body>
+</html>
+
